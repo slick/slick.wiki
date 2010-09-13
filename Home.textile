@@ -1,5 +1,3 @@
-h1. ScalaQuery
-
 ScalaQuery is a type-safe database API for Scala.
 
 It includes the following features:
@@ -12,6 +10,8 @@ See "LICENSE.txt":http://github.com/szeiger/scala-query/blob/master/LICENSE.txt 
 h2. Topics
 
 * [[Getting Started]]
+* [[Joins]]
+* [[Unions]]
 * [[Inserting and Updating]]
 
 More documentation about many ScalaQuery features can be found "in my blog":http://szeiger.de/blog/category/scala/scala-query/.
