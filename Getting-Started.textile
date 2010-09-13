@@ -30,6 +30,7 @@ In order to build queries you need to declare a table object for each table, e.g
 <pre><code>
 import com.novocode.squery.combinator._
 import com.novocode.squery.combinator.TypeMapper._
+import com.novocode.squery.combinator.basic.{BasicTable => Table}
 
 ...
 
@@ -58,8 +59,7 @@ If the columns do not already exist in the database, ScalaQuery can create them 
 
 ...
 
-      Users.createTable
-      Orders.createTable
+      (Users.ddl ++ Orders.ddl) create
 </code></pre>
 
 Column options like @O NotNull@ or @O Default@ which are specified in the table object are used for creating the tables through ScalaQuery. If you create the tables in some other way, you can omit these options. There is currently no way to define indexes in ScalaQuery, so you should do that manually (or with a setup script which also creates the tables) for production systems.
@@ -68,7 +68,7 @@ The @BasicDriver@ import provides database engine-specific functionality. It is 
 
 h2. Queries
 
-Queries are typically constructed with for-comprehensions. The simple SQL query @SELECT id, last from users where first = 'Stefan'@ becomes:
+Queries are typically constructed with for-comprehensions. The simple SQL query @SELECT id, last FROM users WHERE first = 'Stefan'@ becomes:
 
 <pre><code>val q1 = for(u <- Users if u.first === "Stefan") yield u.id ~ u.last
 </code></pre>
