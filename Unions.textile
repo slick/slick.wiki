@@ -1,0 +1,26 @@
+Queries of compatible types can be combined to __unions__ with the @union@ and @unionAll@ methods:
+
+<pre><code>  object Managers extends Table[(Int, String, String)]("managers") {
+    def id = column[Int]("id")
+    def name = column[String]("name")
+    def department = column[String]("department")
+    def * = id ~ name ~ department
+  }
+
+  object Employees extends Table[(Int, String, Int)]("employees") {
+    def id = column[Int]("id")
+    def name = column[String]("name")
+    def manager = column[Int]("manager", O.NotNull)
+    def * = id ~ name ~ manager
+  }
+
+  ...
+
+      val q1 = for(m <- Managers if m.department === "IT") yield m.id ~ m.name
+
+      val q2 = for(e <- Employees) yield e.id ~ e.name
+
+      val q3 = for(id ~ name <- q1 union q2) yield id ~ name
+</code></pre>
+
+@unionAll@ simply combines the rows produced by both queries, whereas @union@ filters out duplicate rows.
