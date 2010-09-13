@@ -7,6 +7,8 @@ It includes the following features:
 
 See "LICENSE.txt":http://github.com/szeiger/scala-query/blob/master/LICENSE.txt for licensing conditions (BSD-style).
 
+The official home page of ScalaQuery is now "ScalaQuery.org":http://scalaquery.org (but the documentation is still here in the wiki).
+
 h2. Topics
 
 * [[Getting Started]]
