@@ -1,5 +1,17 @@
-Welcome to the ScalaQuery wiki!
+h1. ScalaQuery
 
-I am still working on proper documentation. For an introduction to ScalaQuery, see [[Getting Started]].
+ScalaQuery is a type-safe database API for Scala.
+
+It includes the following features:
+* Simple session management based on JDBC Connections
+* Type-safe queries based on a query monad and combinators
+* Simple static and dynamic queries
+
+See "LICENSE.txt":http://github.com/szeiger/scala-query/blob/master/LICENSE.txt for licensing conditions (BSD-style).
+
+h2. Topics
+
+* [[Getting Started]]
+* [[Inserting and Updating]]
 
 More documentation about many ScalaQuery features can be found "in my blog":http://szeiger.de/blog/category/scala/scala-query/.
