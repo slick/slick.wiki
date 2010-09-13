@@ -1,0 +1,86 @@
+h2. Database Connections
+
+ScalaQuery is built on top of JDBC and requires a JDBC driver to access a database system. All database calls are are made through a @Session@ (a wrapper for a JDBC @Connection@) which is obtained from a @Database@.
+
+<pre><code>import com.novocode.squery.session._
+import com.novocode.squery.session.Database.threadLocalSession
+
+...
+
+val myQuery = ...
+val db = Database.forURL("jdbc:h2:mem:test1", driver = "org.h2.Driver")
+db withSession {
+  myQuery.list()
+}
+</code></pre>
+
+The most convenient way of using the session is to use the implicit thread-local session. If you prefer to pass the session explicitly, you can remove the import statement for @threadLocalSession@ and use a session like this:
+
+<pre><code>db withSession { session =>
+  myQuery.list()(session)
+}
+</code></pre>
+
+The @withSession@ methods obtain a new session which is closed automatically at the end of the block.
+
+h2. Tables
+
+In order to build queries you need to declare a table object for each table, e.g.:
+
+<pre><code>
+import com.novocode.squery.combinator._
+import com.novocode.squery.combinator.TypeMapper._
+
+...
+
+  object Users extends Table[(Int, String, Option[String])]("users") {
+    def id = column[Int]("id", O AutoInc, O NotNull)
+    def first = column[String]("first", O Default "NFN", O DBType "varchar(64)")
+    def last = column[Option[String]]("last")
+    def * = id ~ first ~ last
+  }
+
+  object Orders extends Table[(Int, Int, String, Boolean, Option[Boolean])]("orders") {
+    def userID = column[Int]("userID", O NotNull)
+    def orderID = column[Int]("orderID", O AutoInc, O NotNull)
+    def product = column[String]("product")
+    def shipped = column[Boolean]("shipped", O Default false, O NotNull)
+    def rebate = column[Option[Boolean]]("rebate", O Default Some(false))
+    def * = userID ~ orderID ~ product ~ shipped ~ rebate
+  }
+</code></pre>
+
+The following types for columns are supported out of the box: Boolean, java.sql.Blob, Byte, java.sql.Clob, java.sql.Date, Double, Float, Int, Long, String, java.sql.Time, java.sql.Timestamp. Every table object must be parameterized with a tuple of the types of all columns and it must define a "*" projection of the same type (using the projection operator "~").
+
+If the columns do not already exist in the database, ScalaQuery can create them (requires a @Session@):
+
+<pre><code>import com.novocode.squery.combinator.basic.BasicDriver.Implicit._
+
+...
+
+      Users.createTable
+      Orders.createTable
+</code></pre>
+
+Column options like @O NotNull@ or @O Default@ which are specified in the table object are used for creating the tables through ScalaQuery. If you create the tables in some other way, you can omit these options. There is currently no way to define indexes in ScalaQuery, so you should do that manually (or with a setup script which also creates the tables) for production systems.
+
+The @BasicDriver@ import provides database engine-specific functionality. It is also needed for constructing and performing queries. There are special drivers with extended functionality for H2 (@H2Driver@), Oracle (@OracleDriver@) and MySQL (@MySQLDriver@) which can be used instead of BasicDriver on these database systems.
+
+h2. Queries
+
+Queries are typically constructed with for-comprehensions. The simple SQL query @SELECT id, last from users where first = 'Stefan'@ becomes:
+
+<pre><code>val q1 = for(u <- Users if u.first === "Stefan") yield u.id ~ u.last
+</code></pre>
+
+Note the use of "===" instead of the usual "==" operator. "Not equal" can be written with the standard "!=" operator. Alternatively, you can use the methods @is@ and @isNot@.
+
+Implicit joins can be created with multiple generators:
+
+<pre><code>      val q4c = for {
+        u <- Users
+        o <- Orders if o.userID is u.id
+      } yield u.first ~ o.orderID
+</code></pre>
+
+__To be continued...__
