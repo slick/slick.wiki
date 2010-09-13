@@ -1,1 +1,5 @@
-Welcome to the scala-query wiki!
+Welcome to the ScalaQuery wiki!
+
+I am still working on proper documentation. For an introduction to ScalaQuery, see [[Getting Started]].
+
+More documentation about many ScalaQuery features can be found "in my blog":http://szeiger.de/blog/category/scala/scala-query/.
