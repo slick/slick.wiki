@@ -3,7 +3,7 @@ h2. Adding ScalaQuery to Your Project
 Snapshots of ScalaQuery are currently built against Scala 2.8.0 and published to "http://scala-tools.org/repo-snapshots/com/novocode/scala-query_2.8.0/":http://scala-tools.org/repo-snapshots/com/novocode/scala-query_2.8.0/. If you are using "sbt":http://code.google.com/p/simple-build-tool/, add the snapshots repository and a dependency to ScalaQuery to your project like this:
 
 <pre><code>  val scalaToolsSnapshots = "Scala-Tools Maven2 Snapshots Repository" at "http://scala-tools.org/repo-snapshots"
-  val scalaQuery = "com.novocode" %% "scala-query" % "1.0.0-SNAPSHOT"
+  val scalaQuery = "com.novocode" % "scala-query" % "1.0.0-SNAPSHOT"
 </code></pre>
 
 You can also use Maven or download the JAR directly. Except for the Scala 2.8.0 library, ScalaQuery has no other dependencies.
@@ -14,8 +14,10 @@ h2. Database Connections
 
 ScalaQuery is built on top of JDBC and requires a JDBC driver to access a database system. All database calls are are made through a @Session@ (a wrapper for a JDBC @Connection@) which is obtained from a @Database@.
 
-<pre><code>import com.novocode.squery.session._
-import com.novocode.squery.session.Database.threadLocalSession
+<pre>
+<code>
+import org.scalaquery.session._
+import org.scalaquery.session.Database.threadLocalSession
 
 ...
 
