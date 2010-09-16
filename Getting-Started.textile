@@ -68,7 +68,10 @@ The following types for columns are supported out of the box: Boolean, java.sql.
 
 If the columns do not already exist in the database, ScalaQuery can create them (requires a @Session@):
 
-<pre><code>import com.novocode.squery.combinator.basic.BasicDriver.Implicit._
+<pre>
+<code>
+import  org.scalaquery.ql.basic.BasicDriver.Implicit._
+
 
 ...
 
