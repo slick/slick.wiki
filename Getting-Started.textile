@@ -40,10 +40,9 @@ h2. Tables
 In order to build queries you need to declare a table object for each table, e.g.:
 
 <pre><code>
-import com.novocode.squery.combinator._
-import com.novocode.squery.combinator.TypeMapper._
-import com.novocode.squery.combinator.basic.{BasicTable => Table}
-
+import org.scalaquery.ql.extended.{ExtendedTable => Table}
+import org.scalaquery.ql.TypeMapper._
+import org.scalaquery.ql._
 ...
 
   object Users extends Table[(Int, String, Option[String])]("users") {
