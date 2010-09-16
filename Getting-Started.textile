@@ -14,8 +14,7 @@ h2. Database Connections
 
 ScalaQuery is built on top of JDBC and requires a JDBC driver to access a database system. All database calls are are made through a @Session@ (a wrapper for a JDBC @Connection@) which is obtained from a @Database@.
 
-<pre>
-<code>
+<pre><code>
 import org.scalaquery.session._
 import org.scalaquery.session.Database.threadLocalSession
 
@@ -68,8 +67,7 @@ The following types for columns are supported out of the box: Boolean, java.sql.
 
 If the columns do not already exist in the database, ScalaQuery can create them (requires a @Session@):
 
-<pre>
-<code>
+<pre><code>
 import  org.scalaquery.ql.basic.BasicDriver.Implicit._
 
 
