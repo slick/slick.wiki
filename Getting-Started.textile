@@ -75,7 +75,7 @@ import  org.scalaquery.ql.basic.BasicDriver.Implicit._
 
 Column options like @O NotNull@ or @O Default@ which are specified in the table object are used for creating the tables through ScalaQuery. If you create the tables in some other way, you can omit these options. There is currently no way to define indexes in ScalaQuery, so you should do that manually (or with a setup script which also creates the tables) for production systems.
 
-The @BasicDriver@ import provides database engine-specific functionality. It is also needed for constructing and performing queries. There are special drivers with extended functionality for H2 (@H2Driver@), Oracle (@OracleDriver@) and MySQL (@MySQLDriver@) which can be used instead of BasicDriver on these database systems.
+The @BasicDriver@ import provides database engine-specific functionality. It is also needed for constructing and performing queries. There are special drivers with extended functionality for Oracle (@OracleDriver@), MySQL (@MySQLDriver@), Postgres (@PostgresDriver@), SQLite (@SQLiteDriver@), H2 (@H2Driver@), Apache Derby (@DerbyDriver@) and HyperSQL (@HsqldbDriver@) which can be used instead of BasicDriver on these database systems.
 
 h2. Queries
 
