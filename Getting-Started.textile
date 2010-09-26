@@ -38,13 +38,13 @@ h2. Tables
 In order to build queries you need to declare a table object for each table, e.g.:
 
 <pre><code>
-import org.scalaquery.ql.extended.{ExtendedTable => Table}
+import org.scalaquery.ql.basic.{BasicTable => Table}
 import org.scalaquery.ql.TypeMapper._
 import org.scalaquery.ql._
 ...
 
   object Users extends Table[(Int, String, Option[String])]("users") {
-    def id = column[Int]("id", O AutoInc, O NotNull)
+    def id = column[Int]("id", O NotNull)
     def first = column[String]("first", O Default "NFN", O DBType "varchar(64)")
     def last = column[Option[String]]("last")
     def * = id ~ first ~ last
@@ -52,7 +52,7 @@ import org.scalaquery.ql._
 
   object Orders extends Table[(Int, Int, String, Boolean, Option[Boolean])]("orders") {
     def userID = column[Int]("userID", O NotNull)
-    def orderID = column[Int]("orderID", O AutoInc, O NotNull)
+    def orderID = column[Int]("orderID", O NotNull)
     def product = column[String]("product")
     def shipped = column[Boolean]("shipped", O Default false, O NotNull)
     def rebate = column[Option[Boolean]]("rebate", O Default Some(false))
