@@ -14,6 +14,7 @@ h2. Topics
 * [[Getting Started]]
 * [[Joins]]
 * [[Unions]]
+* [[Counts]]
 * [[Inserting and Updating]]
 
 More documentation about many ScalaQuery features can be found "in my blog":http://szeiger.de/blog/category/scala/scala-query/.
