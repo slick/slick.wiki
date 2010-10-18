@@ -1,6 +1,6 @@
 h2. Adding ScalaQuery to Your Project
 
-The current release is ScalaQuery 0.9.0 for Scala 2.8.0. It is available from the Scala-Tools repository. If you are using "sbt":http://code.google.com/p/simple-build-tool/, add the snapshots repository and a dependency to ScalaQuery to your project like this:
+The current release is ScalaQuery 0.9.0 for Scala 2.8.0. It is available from the Scala-Tools repository. If you are using "sbt":http://code.google.com/p/simple-build-tool/, add a dependency to ScalaQuery to your project like this:
 
 <pre><code>  val scalaQuery = "org.scalaquery" %% "scalaquery" % "0.9.0"
 </code></pre>
