@@ -22,7 +22,7 @@ The same inner join can be written explicitly as:
       } yield u.first ~ o.orderID
 </code></pre>
 
-The explicit notation can also be used for outer joins, currently only the join of two tables is supported:
+The explicit notation can also be used for outer joins, currently only the outer join of two tables is supported:
 
 <pre><code>      val qLeftOuter = for {
         Join(u, o) <- Users leftJoin Orders on (_.id is _.userID)
