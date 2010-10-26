@@ -22,7 +22,7 @@ The same inner join can be written explicitly as:
       } yield u.first ~ o.orderID
 </code></pre>
 
-The explicit notation can also be used for outer joins:
+The explicit notation can also be used for outer joins, currently only the join of two tables is supported:
 
 <pre><code>      val qLeftOuter = for {
         Join(u, o) <- Users leftJoin Orders on (_.id is _.userID)
@@ -37,4 +37,4 @@ The explicit notation can also be used for outer joins:
       } yield u.first.? ~ o.orderID.?
 </code></pre>
 
-Note that columns are not automatically converted to @Option@ types even though outer joins can return @NULL@ values. If you do not want to get default values for those columns if they are @NULL@, you need to convert them manually with @.?@.
+Note that columns are not automatically converted to @Option@ types even though outer joins can return @NULL@ values. If you do not want to get default values for those columns if they are @NULL@, you need to convert them manually with @.?@. 
