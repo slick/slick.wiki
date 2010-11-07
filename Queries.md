@@ -1,8 +1,8 @@
 h1. Queries
 Queries are typically constructed with for-comprehensions. The simple SQL query @SELECT id, last FROM users WHERE first = 'Stefan'@ becomes:
-
+<pre>
 <code>val q1 = for( u <- Users if u.first === "Stefan") yield u.id ~ u.last </code>
-
+</pre>
 Note the use of "===" instead of the usual "==" operator. "Not equal" uses the "=!=" operator instead of "!=". Alternatively, you can use the methods @is@ and @isNot@.
 
 Implicit joins can be created with multiple generators:
