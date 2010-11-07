@@ -1,0 +1,121 @@
+h2. Adding ScalaQuery to Your Project
+
+The current release is ScalaQuery 0.9.0 for Scala 2.8.0. It is available from the Scala-Tools repository. If you are using "sbt":http://code.google.com/p/simple-build-tool/, add a dependency to ScalaQuery to your project like this:
+
+<pre><code>  val scalaQuery = "org.scalaquery" %% "scalaquery" % "0.9.0"
+</code></pre>
+
+You can also "use Maven or download the JAR directly":http://scalaquery.org/download.html. Except for the Scala 2.8.0 library, ScalaQuery has no other dependencies. See "here":http://scalaquery.org/community.html for building ScalaQuery yourself.
+
+h2. Database Connections
+
+ScalaQuery is built on top of JDBC and requires a JDBC driver to access a database system. All database calls are are made through a @Session@ (a wrapper for a JDBC @Connection@) which is obtained from a @Database@.
+
+<pre><code>
+import org.scalaquery.session._
+import org.scalaquery.session.Database.threadLocalSession
+
+...
+
+val myQuery = ...
+val db = Database.forURL("jdbc:h2:mem:test1;DB_CLOSE_DELAY=-1", driver = "org.h2.Driver")
+db withSession {
+  myQuery.list()
+}
+</code></pre>
+
+The most convenient way of using the session is to use the implicit thread-local session. If you prefer to pass the session explicitly, you can remove the import statement for @threadLocalSession@ and use a session like this:
+
+<pre><code>db withSession { session =>
+  myQuery.list()(session)
+}
+</code></pre>
+
+The @withSession@ methods obtain a new session which is closed automatically at the end of the block.
+
+h2. Tables
+
+In order to build queries you need to declare a table object for each table, e.g.:
+
+<pre><code>
+import org.scalaquery.ql.basic.{BasicTable => Table}
+import org.scalaquery.ql.TypeMapper._
+import org.scalaquery.ql._
+...
+
+  object Users extends Table[(Int, String, Option[String])]("users") {
+    def id = column[Int]("id", O NotNull)
+    def first = column[String]("first", O Default "NFN", O DBType "varchar(64)")
+    def last = column[Option[String]]("last")
+    def * = id ~ first ~ last
+  }
+
+  object Orders extends Table[(Int, Int, String, Boolean, Option[Boolean])]("orders") {
+    def userID = column[Int]("userID", O NotNull)
+    def orderID = column[Int]("orderID", O NotNull)
+    def product = column[String]("product")
+    def shipped = column[Boolean]("shipped", O Default false, O NotNull)
+    def rebate = column[Option[Boolean]]("rebate", O Default Some(false))
+    def * = userID ~ orderID ~ product ~ shipped ~ rebate
+  }
+</code></pre>
+
+The following types for columns are supported out of the box: Boolean, java.sql.Blob, Byte, java.sql.Clob, java.sql.Date, Double, Float, Int, Long, String, java.sql.Time, java.sql.Timestamp. Every table object must be parameterized with a tuple of the types of all columns and it must define a "*" projection of the same type (using the projection operator "~").
+
+If the columns do not already exist in the database, ScalaQuery can create them (requires a @Session@):
+
+<pre><code>
+import  org.scalaquery.ql.basic.BasicDriver.Implicit._
+
+
+...
+
+      (Users.ddl ++ Orders.ddl) create
+</code></pre>
+
+Column options like @O NotNull@ or @O Default@ which are specified in the table object are used for creating the tables through ScalaQuery. If you create the tables in some other way, you can omit these options. There is currently no way to define indexes in ScalaQuery, so you should do that manually (or with a setup script which also creates the tables) for production systems.
+
+The @BasicDriver@ import provides database engine-specific functionality. It is also needed for constructing and performing queries. There are special drivers with extended functionality for Oracle (@OracleDriver@), MySQL (@MySQLDriver@), Postgres (@PostgresDriver@), SQLite (@SQLiteDriver@), H2 (@H2Driver@), Apache Derby (@DerbyDriver@) and HyperSQL (@HsqldbDriver@) which can be used instead of BasicDriver on these database systems.
+
+h2. Queries
+
+Queries are typically constructed with for-comprehensions. The simple SQL query @SELECT id, last FROM users WHERE first = 'Stefan'@ becomes:
+
+<pre><code>val q1 = for(u <- Users if u.first === "Stefan") yield u.id ~ u.last
+</code></pre>
+
+Note the use of "===" instead of the usual "==" operator. "Not equal" uses the "=!=" operator instead of "!=". Alternatively, you can use the methods @is@ and @isNot@.
+
+Implicit joins can be created with multiple generators:
+
+<pre><code>      val q4c = for {
+        u <- Users
+        o <- Orders if o.userID is u.id
+      } yield u.first ~ o.orderID
+</code></pre>
+
+Note that these are just queries, they can be built outside of a @Session@ and do not touch the database until they are invoked by an @Invoker@. You do not need to fiddle with Invokers by hand, there is an implicit conversion. Here are some of the most useful operations implicit invokers supply:
+
+<pre><code>    db withSession {
+        val list:List[(Int,String)] = q1.list    //list of (id,last) tuples
+        val first:(Int,String) = q1.first    //(id,last) tuple of first result
+        val res = q1.mapResult(f)    //map function, f must be of type (Int,String)=>T in this case
+    }
+</code></pre>
+
+There is also a foreach method defined, so you can use the result of the query in a for loop directly, 
+but in this case, you need a @Session@.
+<pre><code>    db withSession {
+        for((id,last) <- q1) println("id: "+id+", last: "+last)
+    }
+</code></pre>
+
+Of course, you could have printed the results without storing the query first in q1:
+
+<pre><code>    db withSession {
+        for(u <- Users if u.first === "Stefan") println("id: "+u.id+", last: "+u.last)
+    }
+</code></pre>
+
+
+__To be continued...__
