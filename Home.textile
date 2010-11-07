@@ -12,6 +12,7 @@ The official home page of ScalaQuery is now "ScalaQuery.org":http://scalaquery.o
 h2. Topics
 
 * [[Getting Started]]
+* [[Queries]]
 * [[Joins]]
 * [[Unions]]
 * [[Inserting and Updating]]
