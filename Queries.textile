@@ -30,3 +30,12 @@ but in this case, you need a @Session@.
         for((id,last) <- q1) println("id: "+id+", last: "+last)
     }
 </code></pre>
+
+Of course, you could have printed the results without storing the query first in q1:
+
+<pre><code>    db withSession {
+        for(u <- Users if u.first === "Stefan") println("id: "+u.id+", last: "+u.last)
+    }
+</code></pre>
+
+
