@@ -34,7 +34,7 @@ but in this case, you need a @Session@.
 Of course, you could have printed the results without storing the query first in q1:
 
 <pre><code>    db withSession {
-        for(u <- Users if u.first === "Stefan") println("id: "+u.id+", last: "+u.last)
+        for(u <- Users if u.first === "Stefan") println("id: "+u._1+", last: "+u._3)
     }
 </code></pre>
 
