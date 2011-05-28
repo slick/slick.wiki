@@ -1,6 +1,6 @@
 A few months ago I was asked what my take on [Squeryl](http://squeryl.org/) was. Here's what I came up with, from my limited knowledge of Squeryl and expert knowledge of ScalaQuery. Feel free to correct any mistakes you find.
 
-* Both provide types relational queries, are based on Scala 2.8.0, and built with sbt.
+* Both provide typed relational queries, are based on Scala 2.8.0, and built with sbt.
 
 * Squeryl allows tables to be defined by POSOs (with optional parameter annotations for non-default column names and probably other features). ScalaQuery always requires a table object to describe a table as a typed tuple. It can either operate directly on tuples or map the table to a POSO (or something different, with user-defined mapping functions). Squeryl's approach is easier for simple cases but AFAICT it requires cglib for generating dynamic proxies, which makes it unsuitable for certain environments such as Android. Operating on primitive values also necessitates the "~" operator to force certain expressions to be lifted to computations in the query (e.g. "where(s.year.~ > 1965)").
 
