@@ -18,6 +18,6 @@ h2. Topics
 * [[Inserting and Updating]]
 * [[Counts]]
 
-More documentation about many ScalaQuery features can be found "in my blog":http://szeiger.de/blog/category/scala/scala-query/.
+More documentation about many ScalaQuery features can be found "in my blog":http://szeiger.de/blog/category/scala/scala-query/. Here's a quick comparison of [[ScalaQuery vs Squeryl]].
 
 Join the "ScalaQuery group at Google Groups":http://groups.google.com/group/scalaquery.
