@@ -19,7 +19,8 @@ You can insert a single row into a table with the @insert@ method or multiple ro
     )
 </code></pre>
 
-These methods are also available on projections. All projection columns must be named columns from a single table (otherwise you will get an exception at runtime; this cannot be enforced statically):
+These methods are also available on projections. All projection columns must be named columns from a single table (otherwise you will get an exception at runtime; this cannot be enforced statically).
+Note that in case of columns with an auto increment option, you must use projections which do not contain those columns:
 
 <pre><code>  object Posts extends Table[(Int, String, Int)]("posts") {
     def id = column[Int]("id", O AutoInc)
@@ -30,7 +31,7 @@ These methods are also available on projections. All projection columns must be 
 
   ...
 
-    Posts.title ~ Posts.category insertAll (
+    Posts.title ~ Posts.category insertAll ( // <- 'id' is handled by the DBMS itself (O AutoInc)
       ("Efficient Parameterized Queries in ScalaQuery", 2),
       ("A ScalaQuery Update", 2)
     )
