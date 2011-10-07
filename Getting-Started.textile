@@ -25,15 +25,13 @@ The other (more convenient but less typesafe) way is to import an implicit which
 <pre><code>import org.scalaquery.session._
 import org.scalaquery.session.Database.threadLocalSession // the implicit in question
 
-...
-
 val myQuery = ...
 val db = Database.forURL("jdbc:h2:mem:test1;DB_CLOSE_DELAY=-1", driver = "org.h2.Driver")
 db withSession {
   myQuery.list() // session is passed implicitly
 }</code></pre>
 
-This is the most convenient, but less safe way of using a session. The implicit will turn a compile-time check into a runtime check: Once the implicit is imported, the compiler has no way of guaranteeing that your database calls have a valid session available. You have been warned.
+This is the most convenient, but less safe way of using a session as the implicit turns a compile-time check into a runtime check: Once the implicit is imported, the compiler has no way of guaranteeing that your database calls have a valid session available. You have been warned.
 
 h2. Tables
 
