@@ -1,44 +1,45 @@
 h2. Adding ScalaQuery to Your Project
 
-The current release is ScalaQuery 0.9.0 for Scala 2.8.0. It is available from the Scala-Tools repository. If you are using "sbt":http://code.google.com/p/simple-build-tool/, add a dependency to ScalaQuery to your project like this:
+The current release is ScalaQuery 0.9.0 for Scala 2.8.0. It is available from the Scala-Tools repository. If you are using "sbt":https://github.com/harrah/xsbt, add a dependency to ScalaQuery to your project like this:
 
-<pre><code>  val scalaQuery = "org.scalaquery" %% "scalaquery" % "0.9.0"
-</code></pre>
+<pre><code>libraryDependencies += "org.scalaquery" %% "scalaquery" % "0.9.0"</code></pre>
 
 You can also "use Maven or download the JAR directly":http://scalaquery.org/download.html. Except for the Scala 2.8.0 library, ScalaQuery has no other dependencies. See "here":http://scalaquery.org/community.html for building ScalaQuery yourself.
 
 h2. Database Connections
 
-ScalaQuery is built on top of JDBC and requires a JDBC driver to access a database system. All database calls are are made through a @Session@ (a wrapper for a JDBC @Connection@) which is obtained from a @Database@.
+ScalaQuery is built on top of JDBC and requires a JDBC driver to access a database system. All database calls are are made through a @Session@ (a wrapper for a JDBC @Connection@) which is obtained from a @Database@ by using either @withSession@ or @withTransaction@. Both will close the session automatically at the and of the block.
 
-<pre><code>
-import org.scalaquery.session._
-import org.scalaquery.session.Database.threadLocalSession
+Once the session is obtained, there are two ways of using it. The safest (regarding compile-time checks and typesafety) is to pass the session to the database calls __explicitly__:
+
+<pre><code>import org.scalaquery.session._
+
+val myQuery = ...
+val db = Database.forURL("jdbc:h2:mem:test1;DB_CLOSE_DELAY=-1", driver = "org.h2.Driver")
+db withSession { session => // passes the session
+  myQuery.list()(session)   // to .list() explicitly
+}</code></pre>
+
+The other (more convenient but less typesafe) way is to import an implicit which tries to provide the session itself:
+
+<pre><code>import org.scalaquery.session._
+import org.scalaquery.session.Database.threadLocalSession // the implicit in question
 
 ...
 
 val myQuery = ...
 val db = Database.forURL("jdbc:h2:mem:test1;DB_CLOSE_DELAY=-1", driver = "org.h2.Driver")
 db withSession {
-  myQuery.list()
-}
-</code></pre>
+  myQuery.list() // session is passed implicitly
+}</code></pre>
 
-The most convenient way of using the session is to use the implicit thread-local session. If you prefer to pass the session explicitly, you can remove the import statement for @threadLocalSession@ and use a session like this:
-
-<pre><code>db withSession { session =>
-  myQuery.list()(session)
-}
-</code></pre>
-
-The @withSession@ methods obtain a new session which is closed automatically at the end of the block.
+This is the most convenient, but less safe way of using a session. The implicit will turn a compile-time check into a runtime check: Once the implicit is imported, the compiler has no way of guaranteeing that your database calls have a valid session available. You have been warned.
 
 h2. Tables
 
 In order to build queries you need to declare a table object for each table, e.g.:
 
-<pre><code>
-import org.scalaquery.ql.basic.{BasicTable => Table}
+<pre><code>import org.scalaquery.ql.basic.{BasicTable => Table}
 import org.scalaquery.ql.TypeMapper._
 import org.scalaquery.ql._
 ...
@@ -57,21 +58,18 @@ import org.scalaquery.ql._
     def shipped = column[Boolean]("shipped", O Default false, O NotNull)
     def rebate = column[Option[Boolean]]("rebate", O Default Some(false))
     def * = userID ~ orderID ~ product ~ shipped ~ rebate
-  }
-</code></pre>
+  }</code></pre>
 
 The following types for columns are supported out of the box: Boolean, java.sql.Blob, Byte, java.sql.Clob, java.sql.Date, Double, Float, Int, Long, String, java.sql.Time, java.sql.Timestamp. Every table object must be parameterized with a tuple of the types of all columns and it must define a "*" projection of the same type (using the projection operator "~").
 
 If the columns do not already exist in the database, ScalaQuery can create them (requires a @Session@):
 
-<pre><code>
-import  org.scalaquery.ql.basic.BasicDriver.Implicit._
+<pre><code>import  org.scalaquery.ql.basic.BasicDriver.Implicit._
 
 
 ...
 
-      (Users.ddl ++ Orders.ddl) create
-</code></pre>
+      (Users.ddl ++ Orders.ddl) create</code></pre>
 
 Column options like @O NotNull@ or @O Default@ which are specified in the table object are used for creating the tables through ScalaQuery. If you create the tables in some other way, you can omit these options. There is currently no way to define indexes in ScalaQuery, so you should do that manually (or with a setup script which also creates the tables) for production systems.
 
