@@ -8,7 +8,7 @@ You can also "use Maven or download the JAR directly":http://scalaquery.org/down
 
 h2. Database Connections
 
-ScalaQuery is built on top of JDBC and requires a JDBC driver to access a database system. All database calls are are made through a @Session@ (a wrapper for a JDBC @Connection@) which is obtained from a @Database@ by using either @withSession@ or @withTransaction@. Both will close the session automatically at the and of the block.
+ScalaQuery is built on top of JDBC and requires a JDBC driver to access a database system. All database calls are are made through a @Session@ (a wrapper for a JDBC @Connection@) which is obtained from a @Database@ by using either @withSession@ or @withTransaction@. Both will close the session automatically at the end of the block.
 
 Once the session is obtained, there are two ways of using it. The safest (regarding compile-time checks and typesafety) is to pass the session to the database calls __explicitly__:
 
