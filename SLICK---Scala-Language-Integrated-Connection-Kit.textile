@@ -1,3 +1,9 @@
+This wiki serves as a temporary home page for SLICK. Please see "https://www.assembla.com/spaces/typesafe-slick/tickets":https://www.assembla.com/spaces/typesafe-slick/tickets for tickets and project planning.
+
+Below, you will find content from the old ScalaQuery wiki which is still more or less applicable to SLICK.
+
+***
+
 ScalaQuery is a type-safe database API for Scala.
 
 It includes the following features:
