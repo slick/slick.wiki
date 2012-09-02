@@ -10,7 +10,7 @@ Implicit joins can be written with multiple generators:
 
 This notation makes use of the monadic nature of queries. It translates directly to an implicit join in SQL:
 
-<pre<code>    select u.first, u.orderID from Users u, Orders o where u.id = o.userID
+<pre<code>    select u.first, o.orderID from Users u, Orders o where u.id = o.userID
 </code></pre>
 
 h2. Explicit Joins
