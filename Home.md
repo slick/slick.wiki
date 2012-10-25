@@ -2,4 +2,4 @@
 
 **Important:** This wiki contains information that may be useful for developers of Slick or related projects. User-level documentation can be found at http://slick.typesafe.com/docs/.
 
-*[[release steps]]
+* [[release steps]]
