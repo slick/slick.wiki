@@ -1,4 +1,3 @@
-
 ## Requirements
 * All DBMS installed and activated in test-dbs/database.properties 
 * gpg plugin for sbt installed `.sbt/plugins/gpg.sbt`: `addSbtPlugin("com.jsuereth" % "xsbt-gpg-plugin" % "0.6")`
@@ -28,4 +27,4 @@
 * go to sonatype - staging repositories
  * select slick
  * close
- * 
+ * release
