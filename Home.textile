@@ -1,31 +1,3 @@
-*SLICK -  Scala Language Integrated Connection Kit*
+*Slick Developer Wiki*
 
-This wiki serves as a temporary home page for SLICK. Please see "https://www.assembla.com/spaces/typesafe-slick/tickets":https://www.assembla.com/spaces/typesafe-slick/tickets for tickets and project planning.
-
-Below, you will find content from the old ScalaQuery wiki which is still more or less applicable to SLICK.
-
-***
-
-ScalaQuery is a type-safe database API for Scala.
-
-It includes the following features:
-* Simple session management based on JDBC Connections
-* Type-safe queries based on a query monad and combinators
-* Simple static and dynamic queries
-
-See "LICENSE.txt":http://github.com/szeiger/scala-query/blob/master/LICENSE.txt for licensing conditions (BSD-style).
-
-The official home page of ScalaQuery is now "ScalaQuery.org":http://scalaquery.org (but the documentation is still here in the wiki).
-
-h2. Topics
-
-* [[Getting Started]]
-* [[Queries]]
-* [[Joins]]
-* [[Unions]]
-* [[Inserting and Updating]]
-* [[Counts]]
-
-More documentation about many ScalaQuery features can be found "in my blog":http://szeiger.de/blog/category/scala/scala-query/. Here's a quick comparison of [[ScalaQuery vs Squeryl]].
-
-Join the "ScalaQuery group at Google Groups":http://groups.google.com/group/scalaquery.
+This wiki contains information that may be useful for developers of Slick or related projects. User-level documentation can be found at "http://slick.typesafe.com/docs/":http://slick.typesafe.com/docs/.
