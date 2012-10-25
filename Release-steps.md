@@ -1,0 +1,31 @@
+
+## Requirements
+* All DBMS installed and activated in test-dbs/database.properties 
+* gpg plugin for sbt installed `.sbt/plugins/gpg.sbt`: `addSbtPlugin("com.jsuereth" % "xsbt-gpg-plugin" % "0.6")`
+* keys setup for pgp plugin
+* you have a sonatype account https://oss.sonatype.org/ and permissions for typesafe
+* `.sbt/sonatype.sbt`: `credentials += Credentials("Sonatype Nexus Repository Manager", 
+                           "oss.sonatype.org", 
+                           "XXX USER XXX",
+                           "XXX PASS XXX")`
+
+## Steps
+* optional: branch and checkout release specific branch
+* change Slick and Scala versions in `build.sbt` and `src/sphinx/conf.py`
+* transfer changes in copy test-dbs/database.properties.example to test-dbs/database.properties
+* `sbt clean`
+* `sbt make-site`
+* `sbt test-only`
+* `sbt doctest:test`
+* tag release, e.g. `git tag -a -m "Release 0.10.0" 0.10.0`
+* `sbt publish-local`
+* test slick-extensions
+* copy generated docs from target/site/ into https://github.com/slick/doc/tree/gh-pages
+* slick.typesafe.com / https://github.com/slick/slick.github.com
+ * update docs version
+ * create news item (copy old one and edit) in slick.typesafe.com news\_posts using * create log summary: `git log '--format=format:* [``%h``](https://github.com/slick/slick/commit/%H) %s' 0.10.0..head` (<-change previous version)
+* `sbt publish`
+* go to sonatype - staging repositories
+ * select slick
+ * close
+ * 
