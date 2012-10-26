@@ -16,9 +16,11 @@
 * `sbt make-site`
 * `sbt test-only`
 * `sbt doctest:test`
-* tag release, e.g. `git tag -a -m "Release 0.10.0" 0.10.0`
 * `sbt publish-local`
-* test slick-extensions
+* Update and test slick-examples
+* Update and test slick-extensions
+* tag release, e.g. `git tag -a -m "Release 0.10.0" 0.10.0`, and push to github
+ * do the same for slick-examples and slick-extensions
 * copy generated docs from target/site/ into https://github.com/slick/doc/tree/gh-pages
 * slick.typesafe.com / https://github.com/slick/slick.github.com
  * update docs version
