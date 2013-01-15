@@ -35,3 +35,6 @@
 * Publish slick-extensions (to Typesafe repository)
 * Update download page at typesafe.com with new version
 * Announce the release on the Slick mailing list and through the usual Typesafe channels
+
+## 1.0.0-RC2 release
+* Publish against old groupId with relocation info (http://maven.apache.org/guides/mini/guide-relocation.html)
