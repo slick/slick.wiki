@@ -19,14 +19,19 @@
 * `sbt publish-local`
 * Update and test slick-examples
 * Update and test slick-extensions
-* tag release, e.g. `git tag -a -m "Release 0.10.0" 0.10.0`, and push to github
- * do the same for slick-examples and slick-extensions
-* copy generated docs from target/site/ into https://github.com/slick/doc/tree/gh-pages
+* Update and test slick-testkit-example
+* Tag release, e.g. `git tag -a -m "Release 0.10.0" 0.10.0`, and push to github
+ * do the same for slick-examples, slick-extensions and slick-textkit-example
+* Copy generated docs from target/site/ into https://github.com/slick/doc/tree/gh-pages
 * slick.typesafe.com / https://github.com/slick/slick.github.com
  * update docs version
  * create news item (copy old one and edit) in slick.typesafe.com news\_posts using * create log summary: `git log '--format=format:* [``%h``](https://github.com/slick/slick/commit/%H) %s' 0.10.0..head` (<-change previous version)
+ * update download version
 * `sbt publish`
-* go to sonatype - staging repositories
+* Go to sonatype - staging repositories
  * select slick
  * close
  * release
+* Publish slick-extensions (to Typesafe repository)
+* Update download page at typesafe.com with new version
+* Announce the release on the Slick mailing list and through the usual Typesafe channels
