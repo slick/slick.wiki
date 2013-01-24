@@ -22,7 +22,8 @@
 * Update and test slick-testkit-example
 * Tag release, e.g. `git tag -a -m "Release 0.10.0" 0.10.0`, and push to github
  * do the same for slick-examples, slick-extensions and slick-textkit-example
-* Copy generated docs from target/site/ into https://github.com/slick/doc/tree/gh-pages
+* Copy generated docs from target/site/ into a new folder with the version number under https://github.com/slick/doc/tree/gh-pages
+* Unzip the doc JAR into a new "api" folder under the docs generated in the previous step
 * slick.typesafe.com / https://github.com/slick/slick.github.com
  * update docs version
  * create news item (copy old one and edit) in slick.typesafe.com news\_posts using * create log summary: `git log '--format=format:* [``%h``](https://github.com/slick/slick/commit/%H) %s' 0.10.0..head` (<-change previous version)
