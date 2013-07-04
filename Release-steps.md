@@ -26,7 +26,7 @@
 * Unzip the doc JAR into a new "api" folder under the docs generated in the previous step
 * slick.typesafe.com / https://github.com/slick/slick.github.com
  * update docs version
- * create news item (copy old one and edit) in slick.typesafe.com news\_posts using * create log summary: `git log '--format=format:* [``%h``](https://github.com/slick/slick/commit/%H) %s' 0.10.0..head` (<-change previous version)
+ * create news item (copy old one and edit) in slick.typesafe.com news\_posts using * create log summary using [this command line](https://gist.github.com/cvogt/5924001/raw/50ecaff0d3b49472dbc01959f6a5d09ad004adc7/gistfile1.txt), but change the mentioned version to the previous released version
  * update download version
 * `sbt publish`
 * Go to sonatype - staging repositories
