@@ -23,7 +23,7 @@
 * Update and test slick-extensions
 * Update and test slick-testkit-example
 * Tag release, e.g. `git tag -a -m "Release 0.10.0" 0.10.0`, and push to github
- * do the same for slick-examples, slick-extensions and slick-textkit-example
+ * do the same for slick-examples, slick-extensions and slick-textkit-example, slick-codegen-example, slick-codegen-customization-example
 * Copy generated docs from target/site/ into a new folder with the version number under https://github.com/slick/doc/tree/gh-pages
 * Unzip the doc JAR into a new "api" folder under the docs generated in the previous step
 * slick.typesafe.com / https://github.com/slick/slick.github.com
