@@ -18,6 +18,8 @@
 * `sbt doctest:test`
 * `sbt publish-local`
 * Update and test slick-examples
+* Update and test slick-codegen-example
+* Update and test slick-codegen-customization-example
 * Update and test slick-extensions
 * Update and test slick-testkit-example
 * Tag release, e.g. `git tag -a -m "Release 0.10.0" 0.10.0`, and push to github
