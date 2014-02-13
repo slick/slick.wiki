@@ -10,7 +10,7 @@
 
 ## Steps
 * optional: branch and checkout release specific branch
-* change Slick and Scala versions in `project/Build.scala` and `src/sphinx/conf.py`
+* change Slick and Scala versions in `project/Build.scala`
 * transfer changes in copy test-dbs/database.properties.example to test-dbs/database.properties
 * `sbt clean`
 * `sbt make-site`
