@@ -27,8 +27,13 @@ The web site (including the documentation) still has to be updated manually:
   - Update recommended download version (unless making a milestone or RC release)
   - Create news item (copy old one and edit) in `news/_posts`. The log can be created with a command like the following (using the appropriate version number for the previous release):
 
+     ```bash
+     $ git log '--format=format:* [``%h``](https://github.com/slick/slick/commit/%H) %s' --no-merges 3.2.0..head
+     ```
+    The list of contributors can be generated like this:
+
     ```bash
-    $ git log '--format=format:* [``%h``](https://github.com/slick/slick/commit/%H) %s' --no-merges 3.2.0..head
+    $ git log '--format=format:* [``%h``](https://github.com/slick/slick/commit/%H) %s' --merges 3.1.1..head | grep -v "from slick/tmp" | sed -e 's/.* from //' | grep -v "Merge branch" | sed -e 's|/.*||' | sort | uniq | sed -e 's|\(.*\)|, [\1](https://github.com/\1)|'
     ```
 
 - Announce the release on the Slick mailing list and through the usual Lightbend channels
