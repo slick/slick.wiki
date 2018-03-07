@@ -37,3 +37,7 @@ The web site (including the documentation) still has to be updated manually:
     ```
 
 - Announce the release on the Slick mailing list and through the usual Lightbend channels
+  - https://gitter.im/slick/slick
+  - https://groups.google.com/forum/#!forum/scalaquery
+  - https://twitter.com/
+  - https://users.scala-lang.org/c/announce
