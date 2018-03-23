@@ -6,21 +6,7 @@
 
 ## Web Site
 
-The web site (including the documentation) still has to be updated manually:
-
-- Check out the release tag on a local machine
-
-- Run `makeSite` with the correct version number, for example:
-
-  ```bash
-  $ sbt 'set every version := "3.2.1"' clean makeSite
-  ```
-
-- Copy `doc/target` to a local checkout of https://github.com/slick/doc with the appropriate path for the version number and push the changes to the repository, for example:
-
-  ```bash
-  $ cp -r doc/target ../slick-doc/3.2.1
-  ```
+The web site still has to be updated manually:
 
 - Update the main web site repository at https://github.com/slick/slick.github.com:
   - Update docs index page
@@ -41,3 +27,22 @@ The web site (including the documentation) still has to be updated manually:
   - https://groups.google.com/forum/#!forum/scalaquery
   - https://twitter.com/
   - https://users.scala-lang.org/c/announce
+
+## Documentation
+
+If you need to release the documentation manually, do the following
+
+- Check out the release tag on a local machine
+
+- Run `makeSite` with the correct version number, for example:
+
+  ```bash
+  $ sbt 'set every version := "3.2.1"' clean makeSite
+  ```
+
+- Copy `doc/target` to a local checkout of https://github.com/slick/doc with the appropriate path for the version number and push the changes to the repository, for example:
+
+  ```bash
+  $ cp -r doc/target ../slick-doc/3.2.1
+  ```
+
