@@ -2,7 +2,7 @@
 
 - Create a release at https://github.com/slick/slick/releases. Starting with 3.2.1 and the automated release process our release tags should follow the convention of starting with a `v`, for example `v3.2.1`.
 
-- When the build on Travis CI is finished, the release should be available in the Sonatype staging repository where it has to be closed and released by someone who is authorized to publish under the `com.typesafe` group ID.
+- When the build on Travis CI is finished, the release should be available in the Sonatype staging repository where it has to be closed and released by someone who is authorized to publish under the `com.typesafe` group ID. https://oss.sonatype.org/
 
 ## Web Site
 
