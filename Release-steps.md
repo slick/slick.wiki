@@ -37,7 +37,7 @@ If you need to release the documentation manually, do the following
 - Run `makeSite` with the correct version number, for example:
 
   ```bash
-  $ sbt 'set every version := "3.2.1"' clean makeSite
+  $ sbt 'set every version := "3.2.1"' clean ornate
   ```
 
 - Copy `doc/target` to a local checkout of https://github.com/slick/doc with the appropriate path for the version number and push the changes to the repository, for example:
