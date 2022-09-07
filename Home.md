@@ -4,5 +4,6 @@
 
 * [[code review and pull request process]]
 * [[release steps]]
+* [[Scala courses](https://skillcombo.com/topic/scala/)]
 
 ...
